@@ -1,0 +1,14 @@
+:root{--green:#377a1f;--gray:#9ca3af}
+.rng{font-family:inherit;color:#0f172a}
+.rng h3{margin:0 0 4px 0;font-size:1.25rem}
+.rng .desc{margin:0 0 8px 0;color:#334155}
+.box{border:1px solid #e5e7eb;padding:12px;background:#f8fafc;max-width:320px}
+.box label{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.box input[type=number]{width:140px;padding:6px;border-radius:4px;border:1px solid #cbd5e1}
+.actions{display:flex;gap:8px;margin-top:8px}
+.generate{background:var(--green);color:#fff;padding:8px 14px;border-radius:6px;border:0}
+.clear{background:#d1d5db;color:#111;padding:8px 14px;border-radius:6px;border:0}
+.errors{color:#ef4444;margin-top:8px;font-size:0.9rem}
+.result{margin-top:10px;display:flex;gap:12px;align-items:center}
+.result .label{font-size:0.9rem;color:#475569}
+.result .value{font-weight:700;font-size:1.25rem}

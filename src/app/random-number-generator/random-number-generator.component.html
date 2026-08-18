@@ -1,0 +1,32 @@
+<section class="rng">
+  <h3>Random Number Generator</h3>
+  <p class="desc">This version creates a random integer between the lower and upper limits (inclusive).</p>
+
+  <div class="box">
+    <form [formGroup]="form" (ngSubmit)="generate()">
+      <label>Lower Limit
+        <input type="number" formControlName="lowerLimit" />
+      </label>
+
+      <label>Upper Limit
+        <input type="number" formControlName="upperLimit" />
+      </label>
+
+      <div class="actions">
+        <button class="generate" type="submit">Generate</button>
+        <button class="clear" (click)="clear()" type="button">Clear</button>
+      </div>
+
+      <div class="errors">
+        <div *ngIf="form.hasError('range')" class="error">Lower limit must be less than or equal to upper limit.</div>
+        <div *ngIf="f.lowerLimit.touched && f.lowerLimit.invalid" class="error">Lower limit is required.</div>
+        <div *ngIf="f.upperLimit.touched && f.upperLimit.invalid" class="error">Upper limit is required.</div>
+      </div>
+
+      <div class="result" *ngIf="generated() !== null">
+        <div class="label">Generated</div>
+        <div class="value">{{ generated() }}</div>
+      </div>
+    </form>
+  </div>
+</section>

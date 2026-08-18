@@ -1,0 +1,28 @@
+<style>
+  :host, html, body { height: 100%; margin: 0; }
+  .app-root {
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg,#f8fafc,#eef2ff);
+    padding: 1rem;
+    box-sizing: border-box;
+  }
+  /* ensure the task manager can expand while keeping a comfortable max width */
+  student-task-manager { width: 100%; max-width: 900px; }
+</style>
+
+<main class="app-root">
+  <div class="layout">
+    <random-number-generator></random-number-generator>
+    <student-task-manager></student-task-manager>
+  </div>
+</main>
+
+<style>
+  /* layout adjustments */
+  .layout { display:flex; gap:1rem; align-items:flex-start; width:100%; max-width:1100px; }
+  random-number-generator { flex: 0 0 340px; }
+  student-task-manager { flex: 1 1 600px; }
+</style>

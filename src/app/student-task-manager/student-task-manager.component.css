@@ -1,0 +1,23 @@
+:root{--accent:#4f46e5;--accent-2:#10b981;--muted:#6b7280}
+
+.stm{max-width:520px;border:1px solid #e6e9ef;border-radius:10px;padding:1rem;background:#fff}
+.stm-header{display:flex;align-items:flex-start;gap:0.5rem;flex-direction:column}
+.stm-header h2{margin:0;font-size:1.25rem}
+.stm-header .subtitle{margin:0;color:var(--muted);font-size:0.9rem}
+
+.stats{display:flex;gap:1rem;margin-top:0.75rem}
+.stat{flex:1;padding:0.5rem;border-radius:8px;background:linear-gradient(180deg,#fbfdff,#f7f9ff);text-align:center}
+.stat-value{font-weight:700;font-size:1.25rem}
+.stat-value.completed{color:var(--accent-2)}
+.stat-value.pending{color:#f59e0b}
+.stat-label{color:var(--muted);font-size:0.8rem}
+
+.add-form{display:flex;gap:0.5rem;margin-top:0.75rem}
+.add-form input{flex:1;padding:0.5rem;border-radius:8px;border:1px solid #dfe6f3}
+.add-form button{background:var(--accent);border:none;color:#fff;padding:0.5rem 0.75rem;border-radius:8px}
+
+.task-list{list-style:none;padding:0;margin:0;margin-top:0.75rem}
+.task-list li{display:flex;align-items:center;justify-content:space-between;padding:0.5rem;border-radius:6px;border:1px solid #f1f5f9;margin-bottom:0.5rem}
+.task-list li.completed{opacity:0.7;text-decoration:line-through}
+.task-list .title{margin-left:0.5rem}
+.task-list .remove{background:transparent;border:0;color:#9ca3af;font-size:1rem}

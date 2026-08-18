@@ -1,0 +1,62 @@
+<section class="stm">
+  <header class="stm-header">
+    <h2>Student Task Manager</h2>
+    <p class="subtitle">Quick overview of tasks</p>
+  </header>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-value">{{ totalTasks }}</div>
+      <div class="stat-label">Total Tasks</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value completed">{{ completedTasks }}</div>
+      <div class="stat-label">Completed</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value pending">{{ pendingTasks }}</div>
+      <div class="stat-label">Pending</div>
+    </div>
+  </div>
+
+  <form [formGroup]="taskForm" (ngSubmit)="addTask()" class="add-form" autocomplete="off">
+    <div style="display:flex;gap:0.5rem;flex-direction:column">
+      <div style="display:flex;gap:0.5rem">
+        <input type="text" placeholder="Task name *" formControlName="name" />
+        <input type="date" formControlName="dueDate" />
+        <select formControlName="priority">
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+        </select>
+      </div>
+
+      <div>
+        <textarea placeholder="Description" formControlName="description"></textarea>
+      </div>
+
+      <div style="display:flex;gap:0.5rem;align-items:center">
+        <button type="submit">Add Task</button>
+        <div style="color:#ef4444;font-size:0.9rem">
+          <div *ngIf="f['name'].touched && f['name'].invalid">Task name is required.</div>
+          <div *ngIf="f['dueDate'].touched && f['dueDate'].invalid">Due date is required.</div>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <ul class="task-list">
+    <li *ngFor="let task of tasks()" [class.completed]="task.completed">
+      <div style="display:flex;align-items:center;gap:0.5rem">
+        <label style="flex:1;display:flex;align-items:center;gap:0.5rem">
+          <input type="checkbox" [checked]="task.completed" (change)="toggleCompleted(task)" />
+          <div style="display:flex;flex-direction:column">
+            <span class="title">{{ task.name }}</span>
+            <small style="color:#6b7280">Due: {{ task.dueDate }} • Priority: {{ task.priority }}</small>
+          </div>
+        </label>
+        <button class="remove" (click)="removeTask(task)" aria-label="Remove task">✕</button>
+      </div>
+    </li>
+  </ul>
+</section>
